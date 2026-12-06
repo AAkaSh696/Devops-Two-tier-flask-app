@@ -1,88 +1,572 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevOps Zero To Hero</title>
+    <meta name="description" content="Aakash Sharma - DevOps Engineer Portfolio">
+    <title>Aakash Sharma | DevOps Portfolio</title>
+
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg: #0b1020;
+            --card: #121a2e;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --purple: #a78bfa;
+            --blue: #38bdf8;
+            --border: rgba(255,255,255,0.09);
+        }
+
         body {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            color: #e0e0e0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
         }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
         .container {
-            text-align: center;
-            padding: 2rem;
-            max-width: 640px;
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
         }
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-            background: linear-gradient(90deg, #00d2ff, #7b2ff7);
+
+        /* Navbar */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(11,16,32,0.92);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            min-height: 75px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            background: linear-gradient(90deg, var(--blue), var(--purple));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        .badge {
-            display: inline-block;
-            margin: 1rem 0 2rem;
-            padding: 0.4rem 1.2rem;
-            border: 1px solid #7b2ff7;
-            border-radius: 999px;
-            font-size: 0.9rem;
-            color: #c4b5fd;
-            letter-spacing: 0.05em;
-        }
-        .cards {
+
+        .nav-links {
             display: flex;
-            gap: 1rem;
-            justify-content: center;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--blue);
+        }
+
+        /* Hero */
+
+        .hero {
+            min-height: 570px;
+            display: flex;
+            align-items: center;
+            padding: 90px 0;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 7px 16px;
+            border: 1px solid rgba(167,139,250,0.4);
+            border-radius: 30px;
+            color: var(--purple);
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 7vw, 68px);
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .gradient {
+            background: linear-gradient(90deg, var(--blue), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 17px;
+            max-width: 650px;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
             flex-wrap: wrap;
         }
-        .card {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+
+        .btn {
+            padding: 12px 23px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .primary {
+            background: linear-gradient(90deg, #0284c7, #7c3aed);
+            color: white;
+        }
+
+        .secondary {
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* General Sections */
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading h2 {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+        }
+
+        /* About */
+
+        .about-content {
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        /* Skills */
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+        }
+
+        .skill {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 22px;
             border-radius: 12px;
-            padding: 1.5rem 1.8rem;
-            min-width: 150px;
-            flex: 1;
+            text-align: center;
+            transition: 0.3s;
         }
-        .card span {
-            display: block;
-            font-size: 0.75rem;
+
+        .skill:hover, .project:hover, .blog:hover {
+            transform: translateY(-5px);
+            border-color: var(--purple);
+        }
+
+        .skill h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .skill p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* Projects and Blog */
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .project, .blog {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 27px;
+            border-radius: 14px;
+            transition: 0.3s;
+        }
+
+        .project h3, .blog h3 {
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .project p, .blog p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .project a, .blog a {
+            color: var(--blue);
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .category {
+            color: var(--purple);
+            font-size: 12px;
             text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: #9ca3af;
-            margin-bottom: 0.4rem;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 12px;
         }
-        .card strong {
-            font-size: 1.25rem;
-            color: #f9fafb;
+
+        /* Contact */
+
+        .contact-box {
+            max-width: 650px;
+            margin: auto;
+            padding: 35px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .contact-box p {
+            color: var(--muted);
+            margin-bottom: 25px;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            color: var(--blue);
+            font-size: 14px;
+        }
+
+        /* Footer */
+
+        footer {
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        @media(max-width: 650px) {
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .hero {
+                min-height: 480px;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .section-heading h2 {
+                font-size: 28px;
+            }
         }
     </style>
 </head>
+
 <body>
-    <div class="container">
-        <h1>DevOps Project</h1>
-        <div class="badge">By Aakash Sharma</div>
-        <div class="cards">
-            <div class="card">
-                <span>Framework</span>
-                <strong>Flask 1.1</strong>
-            </div>
-            <div class="card">
-                <span>Runtime</span>
-                <strong>Python 314</strong>
-            </div>
-            <div class="card">
-                <span>Deploy</span>
-                <strong>AWS EC2</strong>
+
+    <!-- Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#home" class="logo">Aakash.dev</a>
+
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <span class="tag">DevOps Engineer | Cloud & Automation</span>
+
+                <h1>
+                    Building, Automating &
+                    <span class="gradient">Deploying</span>
+                    Applications.
+                </h1>
+
+                <p>
+                    Hi, I'm Aakash Sharma, a Computer Science student
+                    passionate about Cloud Computing, DevOps, Linux,
+                    Automation and building reliable applications.
+                    I enjoy learning new technologies and turning
+                    ideas into real-world projects.
+                </p>
+
+                <div class="buttons">
+                    <a href="#projects" class="btn primary">Explore Projects</a>
+                    <a href="#contact" class="btn secondary">Contact Me</a>
+                </div>
             </div>
         </div>
-    </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <div class="container">
+            <div class="section-heading">
+                <h2>About <span class="gradient">Me</span></h2>
+                <p>A little introduction</p>
+            </div>
+
+            <div class="about-content">
+                <p>
+                    I'm Aakash Sharma, a B.Tech Computer Science student
+                    interested in building and managing modern cloud
+                    infrastructure. My learning journey focuses on AWS,
+                    Linux, Docker, CI/CD pipelines and Infrastructure
+                    as Code.
+                    <br><br>
+                    I believe in learning by doing. I work on practical
+                    projects, experiment with different tools and document
+                    my learning experiences to improve my technical skills.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Technical <span class="gradient">Skills</span></h2>
+                <p>Technologies I'm learning and working with</p>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill">
+                    <h3>AWS</h3>
+                    <p>Cloud Infrastructure</p>
+                </div>
+
+                <div class="skill">
+                    <h3>Linux</h3>
+                    <p>System Administration</p>
+                </div>
+
+                <div class="skill">
+                    <h3>Docker</h3>
+                    <p>Containerization</p>
+                </div>
+
+                <div class="skill">
+                    <h3>Git & GitHub</h3>
+                    <p>Version Control</p>
+                </div>
+
+                <div class="skill">
+                    <h3>GitHub Actions</h3>
+                    <p>CI/CD Automation</p>
+                </div>
+
+                <div class="skill">
+                    <h3>Terraform</h3>
+                    <p>Infrastructure as Code</p>
+                </div>
+
+                <div class="skill">
+                    <h3>Shell Scripting</h3>
+                    <p>Task Automation</p>
+                </div>
+
+                <div class="skill">
+                    <h3>C++</h3>
+                    <p>Programming</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Featured <span class="gradient">Projects</span></h2>
+                <p>Some practical work from my learning journey</p>
+            </div>
+
+            <div class="grid">
+                <div class="project">
+                    <span class="category">AWS | Docker | CI/CD</span>
+                    <h3>Automated Flask Deployment</h3>
+                    <p>
+                        A Flask application deployed on AWS EC2 using
+                        Docker and GitHub Actions. The workflow automates
+                        application deployment using a container image.
+                    </p>
+                    <a href="#">View Project →</a>
+                </div>
+
+                <div class="project">
+                    <span class="category">Linux | Shell Scripting</span>
+                    <h3>Smart Backup & Recovery System</h3>
+                    <p>
+                        A Linux-based backup automation project that
+                        manages compressed backups, maintains logs
+                        and removes old backup files automatically.
+                    </p>
+                    <a href="#">View Project →</a>
+                </div>
+
+                <div class="project">
+                    <span class="category">Docker | AWS</span>
+                    <h3>Attendance Management System</h3>
+                    <p>
+                        A containerized attendance application with
+                        a cloud deployment architecture designed
+                        for scalable usage.
+                    </p>
+                    <a href="#">View Project →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog -->
+    <section id="blog">
+        <div class="container">
+            <div class="section-heading">
+                <h2>My <span class="gradient">Blog</span></h2>
+                <p>Notes, tutorials and lessons from my DevOps journey</p>
+            </div>
+
+            <div class="grid">
+                <div class="blog">
+                    <span class="category">Linux</span>
+                    <h3>Essential Linux Commands for Beginners</h3>
+                    <p>
+                        Learn commonly used Linux commands for file
+                        management, processes, permissions and
+                        system administration.
+                    </p>
+                    <a href="#">Read Article →</a>
+                </div>
+
+                <div class="blog">
+                    <span class="category">Docker</span>
+                    <h3>Understanding Docker Containers</h3>
+                    <p>
+                        Understand how Docker containers work and
+                        how they help developers package and deploy
+                        applications consistently.
+                    </p>
+                    <a href="#">Read Article →</a>
+                </div>
+
+                <div class="blog">
+                    <span class="category">AWS | CI/CD</span>
+                    <h3>Deploying an Application on AWS EC2</h3>
+                    <p>
+                        Explore how to deploy a web application
+                        using AWS EC2, Docker Hub and GitHub Actions.
+                    </p>
+                    <a href="#">Read Article →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Get In <span class="gradient">Touch</span></h2>
+                <p>Let's connect and learn together</p>
+            </div>
+
+            <div class="contact-box">
+                <h3>Have a project or opportunity?</h3>
+                <p>
+                    Feel free to connect with me for collaboration,
+                    technical discussions or opportunities.
+                </p>
+
+                <div class="contact-links">
+                    <a href="mailto:your-email@example.com">Email</a>
+                    <a href="https://github.com/AAkaSh696" target="_blank">GitHub</a>
+                    <a href="https://www.linkedin.com/" target="_blank">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Aakash Sharma. Built with passion for technology.</p>
+    </footer>
+
 </body>
 </html>

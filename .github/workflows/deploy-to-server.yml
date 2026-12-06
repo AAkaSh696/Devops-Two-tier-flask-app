@@ -37,8 +37,8 @@ jobs:
                 key: ${{ secrets.EC2_SSH_KEY }}
                 script: |
                     echo "Running the app"
-                    sudo apt-get update
-                    sudo apt-get install docker.io 
+                    sudo yum update
+                    sudo yum install docker
                     docker-compose-v2 -y
                     sudo usermod -aG docker $USER
                     newgrp docker 
